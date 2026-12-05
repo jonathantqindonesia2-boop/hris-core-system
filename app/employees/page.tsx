@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { initialEmployees, initialDepartments } from '../../lib/store';
+import { initialDepartments } from '../../lib/store';
+import { useHrisOrgData } from '../../lib/hris-storage';
 import { Employee } from '../../lib/types';
 import { Search, Plus, Filter, Shield, Eye, EyeOff, UserPlus, CheckCircle2 } from 'lucide-react';
 
 export default function EmployeesPage() {
-  const [employees, setEmployees] = useState<Employee[]>(initialEmployees);
+  const { employees, setEmployees, positions } = useHrisOrgData();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDept, setSelectedDept] = useState('ALL');
   const [showSalary, setShowSalary] = useState(false);
@@ -249,15 +250,28 @@ export default function EmployeesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Jabatan (Position)</label>
-                  <input
-                    type="text"
+                  <label className="block font-medium text-slate-700 mb-1">Jabatan (Struktur Organisasi)</label>
+                  <select
                     required
-                    placeholder="Software Engineer"
                     value={formData.position}
-                    onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                    className="w-full rounded-lg border border-slate-200 p-2.5 focus:border-emerald-500 focus:outline-none"
-                  />
+                    onChange={(e) => {
+                      const posTitle = e.target.value;
+                      const matched = positions.find((p) => p.title === posTitle);
+                      setFormData({
+                        ...formData,
+                        position: posTitle,
+                        department: matched ? matched.department : formData.department,
+                      });
+                    }}
+                    className="w-full rounded-lg border border-slate-200 p-2.5 focus:border-emerald-500 focus:outline-none bg-white"
+                  >
+                    <option value="">-- Pilih Jabatan --</option>
+                    {positions.map((p) => (
+                      <option key={p.id} value={p.title}>
+                        {p.title} ({p.code})
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

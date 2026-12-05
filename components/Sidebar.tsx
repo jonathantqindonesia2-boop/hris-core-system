@@ -11,7 +11,10 @@ import {
   UserPlus,
   Award,
   Layers,
-  FileText
+  FileText,
+  Network,
+  Gauge,
+  GraduationCap,
 } from 'lucide-react';
 
 export default function Sidebar() {
@@ -24,6 +27,9 @@ export default function Sidebar() {
     { label: 'Modul 03: Payroll Engine', href: '/payroll', icon: Banknote },
     { label: 'Modul 04: Recruitment ATS', href: '/recruitment', icon: UserPlus },
     { label: 'Modul 05: Performance OKR', href: '/performance', icon: Award },
+    { label: 'Modul 06: Org & Jabatan', href: '/organization', icon: Network },
+    { label: 'Modul 07: Man Power Ratio', href: '/manpower', icon: Gauge },
+    { label: 'Modul 08: Training & Skill', href: '/training', icon: GraduationCap },
   ];
 
   return (

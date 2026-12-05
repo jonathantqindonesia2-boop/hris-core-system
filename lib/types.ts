@@ -77,3 +77,57 @@ export interface Candidate {
   expectedSalary: number;
   appliedDate: string;
 }
+
+export type OrgLevel = 'Direksi' | 'Manajer' | 'Supervisor' | 'Staf & Operator';
+
+export interface OrgPosition {
+  id: string;
+  code: string;
+  title: string;
+  department: string;
+  level: OrgLevel;
+  parentPositionId: string | null;
+  headcountTarget: number;
+}
+
+export type TaskFrequency = 'Harian' | 'Mingguan' | 'Bulanan';
+
+export interface JobdeskTask {
+  id: string;
+  positionId: string;
+  taskName: string;
+  frequency: TaskFrequency;
+  minutesPerOccurrence: number;
+  occurrencesPerMonth: number;
+}
+
+export interface CompetencySkillItem {
+  skillName: string;
+  requiredLevel: number; // 1-4
+  actualLevel: number;   // 1-4
+  gap: number;
+}
+
+export interface EmployeeCompetency {
+  employeeId: string;
+  employeeName: string;
+  position: string;
+  department: string;
+  sourceSystem: 'CloveERP' | 'HRIS';
+  skills: CompetencySkillItem[];
+  overallCompetencyPct: number;
+  certifications: string[];
+}
+
+export interface TrainingProgram {
+  id: string;
+  title: string;
+  targetSkillName: string;
+  trainer: string;
+  targetDepartment: string;
+  scheduleDate: string;
+  durationHours: number;
+  status: 'Scheduled' | 'Ongoing' | 'Completed';
+  participantIds: string[];
+  effectivenessScore: number;
+}

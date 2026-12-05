@@ -82,6 +82,24 @@ export default function DashboardPage() {
       href: '/performance',
       badge: '360 Appraisal',
     },
+    {
+      title: 'Modul 06: Struktur Organisasi & Jabatan',
+      desc: 'Bagan hierarki perusahaan dan manajemen jabatan terhubung database karyawan.',
+      href: '/organization',
+      badge: 'Org Chart',
+    },
+    {
+      title: 'Modul 07: Evaluasi Man Power Ratio',
+      desc: 'Kalkulasi beban kerja (Jobdesk & Waktu) dibagi waktu tersedia per bulan.',
+      href: '/manpower',
+      badge: 'FTE Ratio',
+    },
+    {
+      title: 'Modul 08: Pelatihan & Matriks Kompetensi',
+      desc: 'Manajemen pelatihan terhubung langsung dengan Skill Matrix CloveERP.',
+      href: '/training',
+      badge: 'CloveERP Sync',
+    },
   ];
 
   return (
