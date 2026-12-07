@@ -527,7 +527,7 @@ export const initialElearningCourses: ElearningCourse[] = [
 export const initialElearningCertificates: ElearningCertificate[] = [
   {
     id: 'cert-1',
-    certificateNumber: 'CERT-NEXA-2026-0001',
+    certificateNumber: 'CERT-HRIS-2026-0001',
     courseId: 'EL-002',
     courseTitle: 'Sinkronisasi HPP Tenaga Kerja & Integrasi Keuangan CloveERP',
     employeeId: 'emp-104',
@@ -553,6 +553,6 @@ export const initialElearningAttempts: ElearningAttempt[] = [
     passed: true,
     completedAt: '2026-11-18 15:30',
     certificateId: 'cert-1',
-    certificateNumber: 'CERT-NEXA-2026-0001',
+    certificateNumber: 'CERT-HRIS-2026-0001',
   },
 ];

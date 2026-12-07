@@ -5,6 +5,12 @@ import { initialDepartments } from '../../lib/store';
 import { useHrisOrgData } from '../../lib/hris-storage';
 import { Employee } from '../../lib/types';
 import { Search, Plus, Filter, Shield, Eye, EyeOff, UserPlus, CheckCircle2 } from 'lucide-react';
+import PeriodFilterBar, {
+  DEFAULT_PERIOD_FILTER,
+  PeriodFilterState,
+  downloadCsv,
+  matchesPeriodFilter,
+} from '../../components/PeriodFilterBar';
 
 export default function EmployeesPage() {
   const { employees, setEmployees, positions } = useHrisOrgData();
@@ -12,6 +18,7 @@ export default function EmployeesPage() {
   const [selectedDept, setSelectedDept] = useState('ALL');
   const [showSalary, setShowSalary] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [periodFilter, setPeriodFilter] = useState<PeriodFilterState>(DEFAULT_PERIOD_FILTER);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -31,8 +38,25 @@ export default function EmployeesPage() {
       emp.employeeNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
       emp.position.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesDept = selectedDept === 'ALL' || emp.department === selectedDept;
-    return matchesSearch && matchesDept;
+    const matchesPeriod = matchesPeriodFilter(emp.joinDate, periodFilter);
+    return matchesSearch && matchesDept && matchesPeriod;
   });
+
+  const handleExportEmployeesCsv = () => {
+    downloadCsv(
+      `data-karyawan-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['NIK', 'Nama Lengkap', 'Email', 'Departemen', 'Jabatan', 'Status', 'Tanggal Bergabung'],
+      filteredEmployees.map((e) => [
+        e.employeeNumber,
+        e.fullName,
+        e.email,
+        e.department,
+        e.position,
+        e.employmentStatus,
+        e.joinDate,
+      ])
+    );
+  };
 
   const handleCreateEmployee = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,10 +90,19 @@ export default function EmployeesPage() {
 
   return (
     <div className="space-y-6">
+      <PeriodFilterBar
+        value={periodFilter}
+        onChange={setPeriodFilter}
+        totalCount={employees.length}
+        filteredCount={filteredEmployees.length}
+        label="Periode Tanggal Bergabung Karyawan"
+        onExportCsv={handleExportEmployeesCsv}
+        exportLabel="Tarik Data Karyawan (CSV)"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Modul 01: Core Employee Management</h2>
+          <h2 className="text-xl font-bold text-slate-900">Core Employee Management</h2>
           <p className="text-xs text-slate-500 mt-1">
             Pengelolaan data induk karyawan, struktur organisasi, dan enkripsi PII terintegrasi.
           </p>

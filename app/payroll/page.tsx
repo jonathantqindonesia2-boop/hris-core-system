@@ -4,6 +4,11 @@ import React, { useState } from 'react';
 import { initialEmployees } from '../../lib/store';
 import { calculatePayroll } from '../../lib/payroll-calculator';
 import { Banknote, Calculator, FileText, CheckCircle2, AlertCircle, Printer } from 'lucide-react';
+import PeriodFilterBar, {
+  DEFAULT_PERIOD_FILTER,
+  PeriodFilterState,
+  downloadCsv,
+} from '../../components/PeriodFilterBar';
 
 export default function PayrollPage() {
   const [selectedEmpId, setSelectedEmpId] = useState(initialEmployees[0].id);
@@ -12,6 +17,10 @@ export default function PayrollPage() {
   const [overtimeHours, setOvertimeHours] = useState(10);
   const [unpaidLeaveDays, setUnpaidLeaveDays] = useState(0);
   const [ptkpStatus, setPtkpStatus] = useState<'TK/0' | 'K/0' | 'K/1' | 'K/2'>('K/1');
+  const [periodFilter, setPeriodFilter] = useState<PeriodFilterState>({
+    ...DEFAULT_PERIOD_FILTER,
+    mode: 'MONTH',
+  });
 
   const selectedEmp = initialEmployees.find((e) => e.id === selectedEmpId) || initialEmployees[0];
 
@@ -33,12 +42,40 @@ export default function PayrollPage() {
     ptkpStatus,
   });
 
+  const handleExportPayrollCsv = () => {
+    downloadCsv(
+      `slip-gaji-${selectedEmp.employeeNumber}-${periodFilter.month || 'all'}.csv`,
+      ['Periode', 'NIK', 'Nama', 'Gaji Pokok', 'Tunjangan', 'Lembur', 'Gaji Bruto', 'PPh 21', 'Total Potongan', 'Take Home Pay'],
+      [
+        [
+          periodFilter.mode === 'MONTH' ? periodFilter.month : `${periodFilter.startDate || '-'} s/d ${periodFilter.endDate || '-'}`,
+          selectedEmp.employeeNumber,
+          selectedEmp.fullName,
+          basicSalary,
+          allowances,
+          result.overtimePay,
+          result.grossSalary,
+          result.deductions.taxPPh21,
+          result.deductions.totalDeductions,
+          result.netSalary,
+        ],
+      ]
+    );
+  };
+
   return (
     <div className="space-y-6">
+      <PeriodFilterBar
+        value={periodFilter}
+        onChange={setPeriodFilter}
+        label="Periode Penggajian"
+        onExportCsv={handleExportPayrollCsv}
+        exportLabel="Tarik Rekap Gaji (CSV)"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Modul 03: Payroll Engine & Pajak PPh 21</h2>
+          <h2 className="text-xl font-bold text-slate-900">Payroll Engine &amp; Pajak PPh 21</h2>
           <p className="text-xs text-slate-500 mt-1">
             Mesin kalkulasi gaji otomatis sesuai regulasi: BPJS Ketenagakerjaan, BPJS Kesehatan, dan PPh 21 TER.
           </p>

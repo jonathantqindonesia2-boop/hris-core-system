@@ -53,55 +53,55 @@ export default function DashboardPage() {
 
   const quickLinks = [
     {
-      title: 'Modul 01: Core Employee',
+      title: 'Core Employee',
       desc: 'Master data karyawan, mutasi jabatan, dan proteksi PII terenkripsi AES-256.',
       href: '/employees',
-      badge: 'Production Ready',
+      badge: 'Master Data',
     },
     {
-      title: 'Modul 02: Attendance & Leave',
+      title: 'Attendance & Leave',
       desc: 'Presensi presisi geolokasi (Haversine 100m) dan siklus persetujuan cuti.',
       href: '/attendance',
       badge: 'Haversine Engine',
     },
     {
-      title: 'Modul 03: Payroll Engine',
+      title: 'Payroll Engine',
       desc: 'Kalkulasi otomatis gaji bruto, PPh 21 TER, BPJS Kesehatan & Ketenagakerjaan.',
       href: '/payroll',
       badge: 'Simulasi Pajak',
     },
     {
-      title: 'Modul 04: Recruitment ATS',
+      title: 'Recruitment ATS',
       desc: 'Pipeline rekrutmen kanban dan transisi otomatis kandidat menjadi karyawan.',
       href: '/recruitment',
       badge: 'Automated Onboarding',
     },
     {
-      title: 'Modul 05: Performance OKR',
+      title: 'Performance OKR',
       desc: 'Evaluasi kinerja tertimbang (KPI 60%, Kompetensi 30%, Peer 360 10%).',
       href: '/performance',
       badge: '360 Appraisal',
     },
     {
-      title: 'Modul 06: Struktur Organisasi & Jabatan',
+      title: 'Struktur Organisasi & Jabatan',
       desc: 'Bagan hierarki perusahaan dan manajemen jabatan terhubung database karyawan.',
       href: '/organization',
       badge: 'Org Chart',
     },
     {
-      title: 'Modul 07: Evaluasi Man Power Ratio',
+      title: 'Evaluasi Man Power Ratio',
       desc: 'Kalkulasi beban kerja (Jobdesk & Waktu) dibagi waktu tersedia per bulan.',
       href: '/manpower',
       badge: 'FTE Ratio',
     },
     {
-      title: 'Modul 08: Pelatihan & Matriks Kompetensi',
+      title: 'Pelatihan & Matriks Kompetensi',
       desc: 'Manajemen pelatihan terhubung langsung dengan Skill Matrix CloveERP.',
       href: '/training',
       badge: 'CloveERP Sync',
     },
     {
-      title: 'Modul 09: E-Learning Center',
+      title: 'E-Learning Center',
       desc: 'Upload materi PDF/Word/Video, ujian online tergenerate, dan penerbitan sertifikat.',
       href: '/elearning',
       badge: 'LMS & Sertifikat',
@@ -115,7 +115,7 @@ export default function DashboardPage() {
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 border border-emerald-500/30 mb-4">
             <Shield className="h-3.5 w-3.5" />
-            <span>Enterprise HRIS Core System • Vercel Ready</span>
+            <span>HRIS Enterprise Core System</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
             Selamat Datang di Portal Manajemen SDM Terpadu

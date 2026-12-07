@@ -18,11 +18,18 @@ import {
   Plus,
   Send
 } from 'lucide-react';
+import PeriodFilterBar, {
+  DEFAULT_PERIOD_FILTER,
+  PeriodFilterState,
+  downloadCsv,
+  matchesPeriodFilter,
+} from '../../components/PeriodFilterBar';
 
 export default function AttendancePage() {
   const [activeTab, setActiveTab] = useState<'attendance' | 'leave'>('attendance');
   const [attendances, setAttendances] = useState<AttendanceRecord[]>(initialAttendances);
   const [leaveRequests, setLeaveRequests] = useState<LeaveRequest[]>(initialLeaveRequests);
+  const [periodFilter, setPeriodFilter] = useState<PeriodFilterState>(DEFAULT_PERIOD_FILTER);
 
   // Simulated GPS Coordinates (Default: at office)
   const [userLat, setUserLat] = useState(-6.2154);
@@ -105,12 +112,55 @@ export default function AttendancePage() {
     );
   };
 
+  const filteredAttendances = attendances.filter((a) => matchesPeriodFilter(a.date, periodFilter));
+  const filteredLeaves = leaveRequests.filter((l) => matchesPeriodFilter(l.startDate, periodFilter));
+
+  const handleExportAttendanceCsv = () => {
+    if (activeTab === 'attendance') {
+      downloadCsv(
+        `presensi-${new Date().toISOString().slice(0, 10)}.csv`,
+        ['Tanggal', 'Karyawan', 'Jam Masuk', 'Jam Keluar', 'Jarak (m)', 'Status'],
+        filteredAttendances.map((a) => [
+          a.date,
+          a.employeeName,
+          a.clockIn,
+          a.clockOut || '-',
+          a.distanceMeters,
+          a.status,
+        ])
+      );
+    } else {
+      downloadCsv(
+        `pengajuan-cuti-${new Date().toISOString().slice(0, 10)}.csv`,
+        ['Karyawan', 'Tipe Cuti', 'Mulai', 'Selesai', 'Hari', 'Status', 'Alasan'],
+        filteredLeaves.map((l) => [
+          l.employeeName,
+          l.leaveType,
+          l.startDate,
+          l.endDate,
+          l.totalDays,
+          l.status,
+          l.reason,
+        ])
+      );
+    }
+  };
+
   return (
     <div className="space-y-6">
+      <PeriodFilterBar
+        value={periodFilter}
+        onChange={setPeriodFilter}
+        totalCount={activeTab === 'attendance' ? attendances.length : leaveRequests.length}
+        filteredCount={activeTab === 'attendance' ? filteredAttendances.length : filteredLeaves.length}
+        label="Periode Presensi & Cuti"
+        onExportCsv={handleExportAttendanceCsv}
+        exportLabel="Tarik Data (CSV)"
+      />
       {/* Header */}
       <div>
         <h2 className="text-xl font-bold text-slate-900">
-          Modul 02: Time Attendance & Leave Management
+          Time Attendance &amp; Leave Management
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           Validasi presensi radius Haversine (Geofencing GPS) dan persetujuan alur cuti terotomatisasi.
@@ -251,7 +301,7 @@ export default function AttendancePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {attendances.map((a) => (
+                  {filteredAttendances.map((a) => (
                     <tr key={a.id} className="hover:bg-slate-50/50">
                       <td className="py-3 px-3 font-semibold text-slate-900">{a.employeeName}</td>
                       <td className="py-3 px-3 font-mono">{a.clockIn}</td>
@@ -374,7 +424,7 @@ export default function AttendancePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {leaveRequests.map((l) => (
+                  {filteredLeaves.map((l) => (
                     <tr key={l.id} className="hover:bg-slate-50/50">
                       <td className="py-3 px-3 font-semibold text-slate-900">{l.employeeName}</td>
                       <td className="py-3 px-3">{l.leaveType}</td>

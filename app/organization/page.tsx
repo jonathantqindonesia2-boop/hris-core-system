@@ -246,7 +246,7 @@ export default function OrganizationPage() {
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <Network className="h-6 w-6 text-emerald-600" />
-            <span>Modul 06: Struktur Organisasi &amp; Manajemen Jabatan</span>
+            <span>Struktur Organisasi &amp; Manajemen Jabatan</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
             Pembentukan hierarki jabatan perusahaan yang dapat diedit dan terhubung langsung dengan Database Karyawan.

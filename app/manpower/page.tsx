@@ -150,7 +150,7 @@ export default function ManpowerRatioPage() {
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <Gauge className="h-6 w-6 text-emerald-600" />
-            <span>Modul 07: Evaluasi Man Power Ratio (Workload Analysis)</span>
+            <span>Evaluasi Man Power Ratio (Workload Analysis)</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
             Analisis beban kerja berbasis Jobdesk &amp; Waktu per Jabatan dibandingkan dengan jam kerja tersedia per bulan.
@@ -178,7 +178,7 @@ export default function ManpowerRatioPage() {
               Man Power Ratio = Total Waktu Dibutuhkan Jobdesk (Jam/Bulan) &divide; Waktu Tersedia (Jam/Bulan)
             </p>
             <p className="text-[11px] text-slate-300">
-              Terhubung langsung dengan Struktur Jabatan (Modul 06) dan Database Karyawan (Modul 01).
+              Terhubung langsung dengan Struktur Jabatan dan Database Karyawan.
             </p>
           </div>
 

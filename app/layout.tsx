@@ -1,10 +1,12 @@
 import './globals.css';
 import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
+import InteractiveBackground from '../components/InteractiveBackground';
 
 export const metadata = {
-  title: 'NEXA HRIS Enterprise - Human Resource Management System',
-  description: 'Enterprise HRIS with Employee Management, Attendance Geofencing, Payroll, ATS, and Performance Management. Ready for Vercel.',
+  title: 'HRIS Enterprise - Human Resource Management System',
+  description:
+    'Enterprise HRIS with Employee Management, Attendance Geofencing, Payroll, ATS, Performance, Org Chart, Man Power Ratio, Training & E-Learning Center.',
 };
 
 export default function RootLayout({
@@ -14,7 +16,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <body className="min-h-screen bg-slate-50 antialiased">
+      <body className="min-h-screen bg-transparent antialiased relative">
+        <InteractiveBackground />
         <Navbar />
         <div className="flex">
           <Sidebar />

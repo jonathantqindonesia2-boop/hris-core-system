@@ -5,14 +5,14 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white/90 px-6 backdrop-blur-md">
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold shadow-sm shadow-emerald-500/20">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold shadow-md shadow-emerald-500/20">
           HR
         </span>
         <div>
-          <h1 className="text-base font-semibold text-slate-900 leading-tight">
-            NEXA HRIS Enterprise
+          <h1 className="text-base font-bold text-slate-900 leading-tight">
+            HRIS <span className="text-emerald-600">Enterprise</span>
           </h1>
-          <p className="text-xs text-slate-500">Human Capital & Operations Platform</p>
+          <p className="text-xs text-slate-500">Human Capital &amp; Operations Platform</p>
         </div>
       </div>
 

@@ -30,6 +30,12 @@ import {
   ElearningMaterialType,
   ElearningQuizQuestion,
 } from '../../lib/types';
+import PeriodFilterBar, {
+  DEFAULT_PERIOD_FILTER,
+  PeriodFilterState,
+  downloadCsv,
+  matchesPeriodFilter,
+} from '../../components/PeriodFilterBar';
 
 export default function ElearningCenterPage() {
   const {
@@ -51,6 +57,7 @@ export default function ElearningCenterPage() {
   const [selectedCourseId, setSelectedCourseId] = useState<string>(
     elearningCourses[0]?.id || ''
   );
+  const [periodFilter, setPeriodFilter] = useState<PeriodFilterState>(DEFAULT_PERIOD_FILTER);
 
   // Modals
   const [isAddCourseOpen, setIsAddCourseOpen] = useState(false);
@@ -313,7 +320,7 @@ export default function ElearningCenterPage() {
 
     if (passed) {
       certId = `cert-${Date.now()}`;
-      certNum = `CERT-NEXA-2026-${String(elearningCertificates.length + 1).padStart(4, '0')}`;
+      certNum = `CERT-HRIS-2026-${String(elearningCertificates.length + 1).padStart(4, '0')}`;
       const newCert: ElearningCertificate = {
         id: certId,
         certificateNumber: certNum,
@@ -473,7 +480,7 @@ export default function ElearningCenterPage() {
     <p>Telah menyelesaikan modul E-Learning &amp; lulus ujian sertifikasi kompetensi:</p>
     <div class="course">${cert.courseTitle}</div>
     <p>Kompetensi Terverifikasi: <strong>${cert.targetSkillName}</strong> (Skor: <strong>${cert.score}%</strong>)</p>
-    <div class="meta">Diterbitkan oleh NEXA HRIS &amp; CloveERP Academy pada ${cert.issuedDate}</div>
+    <div class="meta">Diterbitkan oleh HRIS Enterprise &amp; CloveERP Academy pada ${cert.issuedDate}</div>
   </div></div>
 </body></html>`;
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -487,14 +494,46 @@ export default function ElearningCenterPage() {
     URL.revokeObjectURL(url);
   };
 
+  const filteredCertificates = elearningCertificates.filter((c) =>
+    matchesPeriodFilter(c.issuedDate, periodFilter)
+  );
+  const filteredAttempts = elearningAttempts.filter((a) =>
+    matchesPeriodFilter(a.completedAt, periodFilter)
+  );
+
+  const handleExportElearningCsv = () => {
+    downloadCsv(
+      `history-elearning-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['Waktu Selesai', 'Peserta', 'Kursus', 'Kompetensi', 'Skor (%)', 'Status', 'No. Sertifikat'],
+      filteredAttempts.map((a) => [
+        a.completedAt,
+        a.employeeName,
+        a.courseTitle,
+        a.targetSkillName,
+        a.score,
+        a.passed ? 'LULUS' : 'REMEDIAL',
+        a.certificateNumber || '-',
+      ])
+    );
+  };
+
   return (
     <div className="space-y-6">
+      <PeriodFilterBar
+        value={periodFilter}
+        onChange={setPeriodFilter}
+        totalCount={elearningAttempts.length}
+        filteredCount={filteredAttempts.length}
+        label="Periode Sertifikat & History Ujian"
+        onExportCsv={handleExportElearningCsv}
+        exportLabel="Tarik History Ujian (CSV)"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 print:hidden">
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <PlayCircle className="h-6 w-6 text-emerald-600" />
-            <span>Modul 09: E-Learning Center &amp; Sertifikasi Kompetensi</span>
+            <span>E-Learning Center &amp; Sertifikasi Kompetensi</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
             <Link2 className="h-3.5 w-3.5 text-blue-600" />
@@ -770,7 +809,7 @@ export default function ElearningCenterPage() {
               <span>Sertifikat Kompetensi Terbit ({elearningCertificates.length})</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {elearningCertificates.map((cert) => (
+              {filteredCertificates.map((cert) => (
                 <div
                   key={cert.id}
                   className="p-4 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/60 to-amber-50/40 space-y-2"
@@ -812,7 +851,7 @@ export default function ElearningCenterPage() {
                 History Pelaksanaan Ujian E-Learning &amp; Pelatihan Terintegrasi
               </h3>
               <p className="text-xs text-slate-500">
-                Semua hasil ujian terhubung otomatis ke Modul 08 (Training History) dan Matriks Kompetensi CloveERP.
+                Semua hasil ujian terhubung otomatis ke Training History dan Matriks Kompetensi CloveERP.
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -828,7 +867,7 @@ export default function ElearningCenterPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {elearningAttempts.map((att) => (
+                  {filteredAttempts.map((att) => (
                     <tr key={att.id} className="hover:bg-slate-50/70">
                       <td className="py-3 px-4 font-mono text-slate-600">{att.completedAt}</td>
                       <td className="py-3 px-4 font-bold text-slate-900">{att.employeeName}</td>
@@ -1290,7 +1329,7 @@ export default function ElearningCenterPage() {
               <div className="border-2 border-amber-500 p-8 rounded-xl text-center space-y-4">
                 <div className="flex items-center justify-center gap-2 text-emerald-800 font-bold text-xs tracking-widest uppercase">
                   <Award className="h-5 w-5 text-amber-500" />
-                  <span>NEXA HRIS &amp; CloveERP Academy</span>
+                  <span>HRIS Enterprise &amp; CloveERP Academy</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-serif font-extrabold text-emerald-950 tracking-wide">
                   SERTIFIKAT KELULUSAN

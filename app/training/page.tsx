@@ -16,12 +16,19 @@ import {
 } from 'lucide-react';
 import { useHrisOrgData } from '../../lib/hris-storage';
 import { EmployeeCompetency, TrainingProgram } from '../../lib/types';
+import PeriodFilterBar, {
+  DEFAULT_PERIOD_FILTER,
+  PeriodFilterState,
+  downloadCsv,
+  matchesPeriodFilter,
+} from '../../components/PeriodFilterBar';
 
 export default function TrainingAndCompetencyPage() {
   const { employees, departments, competencies, setCompetencies, trainings, setTrainings } =
     useHrisOrgData();
 
   const [activeTab, setActiveTab] = useState<'training' | 'matrix'>('training');
+  const [periodFilter, setPeriodFilter] = useState<PeriodFilterState>(DEFAULT_PERIOD_FILTER);
 
   // Modal Tambah/Edit Pelatihan
   const [isTrainingModalOpen, setIsTrainingModalOpen] = useState(false);
@@ -201,14 +208,43 @@ export default function TrainingAndCompetencyPage() {
         )
       : 0;
 
+  const filteredTrainings = trainings.filter((t) => matchesPeriodFilter(t.scheduleDate, periodFilter));
+
+  const handleExportTrainingsCsv = () => {
+    downloadCsv(
+      `pelatihan-sdm-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['ID', 'Judul Pelatihan', 'Target Skill', 'Trainer', 'Departemen', 'Jadwal', 'Durasi (Jam)', 'Status', 'Efektivitas (%)'],
+      filteredTrainings.map((t) => [
+        t.id,
+        t.title,
+        t.targetSkillName,
+        t.trainer,
+        t.targetDepartment,
+        t.scheduleDate,
+        t.durationHours,
+        t.status,
+        t.effectivenessScore,
+      ])
+    );
+  };
+
   return (
     <div className="space-y-6">
+      <PeriodFilterBar
+        value={periodFilter}
+        onChange={setPeriodFilter}
+        totalCount={trainings.length}
+        filteredCount={filteredTrainings.length}
+        label="Periode Jadwal Pelatihan"
+        onExportCsv={handleExportTrainingsCsv}
+        exportLabel="Tarik Data Pelatihan (CSV)"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <GraduationCap className="h-6 w-6 text-emerald-600" />
-            <span>Modul 08: Manajemen Pelatihan &amp; Matriks Kompetensi</span>
+            <span>Manajemen Pelatihan &amp; Matriks Kompetensi</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
             <Link2 className="h-3.5 w-3.5 text-blue-600" />
@@ -297,7 +333,7 @@ export default function TrainingAndCompetencyPage() {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {trainings.map((t) => {
+            {filteredTrainings.map((t) => {
               const participantNames = t.participantIds
                 .map((id) => employees.find((e) => e.id === id)?.fullName || id)
                 .join(', ');

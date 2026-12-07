@@ -4,10 +4,17 @@ import React, { useState } from 'react';
 import { initialCandidates } from '../../lib/store';
 import { Candidate } from '../../lib/types';
 import { UserPlus, CheckCircle2, ArrowRight, UserCheck, Briefcase, Mail } from 'lucide-react';
+import PeriodFilterBar, {
+  DEFAULT_PERIOD_FILTER,
+  PeriodFilterState,
+  downloadCsv,
+  matchesPeriodFilter,
+} from '../../components/PeriodFilterBar';
 
 export default function RecruitmentPage() {
   const [candidates, setCandidates] = useState<Candidate[]>(initialCandidates);
   const [onboardSuccess, setOnboardSuccess] = useState<string | null>(null);
+  const [periodFilter, setPeriodFilter] = useState<PeriodFilterState>(DEFAULT_PERIOD_FILTER);
 
   const stages: Candidate['stage'][] = ['Applied', 'Screening', 'Interview', 'Offering', 'Hired'];
 
@@ -30,11 +37,37 @@ export default function RecruitmentPage() {
     );
   };
 
+  const filteredCandidates = candidates.filter((c) => matchesPeriodFilter(c.appliedDate, periodFilter));
+
+  const handleExportCandidatesCsv = () => {
+    downloadCsv(
+      `kandidat-rekrutmen-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['Nama', 'Posisi Dilamar', 'Departemen', 'Tahap', 'Ekspektasi Gaji', 'Tanggal Melamar'],
+      filteredCandidates.map((c) => [
+        c.fullName,
+        c.positionApplied,
+        c.department,
+        c.stage,
+        c.expectedSalary,
+        c.appliedDate,
+      ])
+    );
+  };
+
   return (
     <div className="space-y-6">
+      <PeriodFilterBar
+        value={periodFilter}
+        onChange={setPeriodFilter}
+        totalCount={candidates.length}
+        filteredCount={filteredCandidates.length}
+        label="Periode Tanggal Melamar"
+        onExportCsv={handleExportCandidatesCsv}
+        exportLabel="Tarik Data Kandidat (CSV)"
+      />
       {/* Header */}
       <div>
-        <h2 className="text-xl font-bold text-slate-900">Modul 04: Recruitment & Onboarding ATS</h2>
+        <h2 className="text-xl font-bold text-slate-900">Recruitment &amp; Onboarding ATS</h2>
         <p className="text-xs text-slate-500 mt-1">
           Pipeline pelacakan pelamar (Applicant Tracking System) dan transisi otomatis kandidat menjadi karyawan.
         </p>
@@ -58,7 +91,7 @@ export default function RecruitmentPage() {
       {/* Kanban Board of Stages */}
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         {stages.map((stage) => {
-          const stageCandidates = candidates.filter((c) => c.stage === stage);
+          const stageCandidates = filteredCandidates.filter((c) => c.stage === stage);
           return (
             <div
               key={stage}

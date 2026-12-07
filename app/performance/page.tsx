@@ -42,7 +42,7 @@ export default function PerformancePage() {
       {/* Header */}
       <div>
         <h2 className="text-xl font-bold text-slate-900">
-          Modul 05: Performance Appraisal & KPI Tracker
+          Performance Appraisal &amp; KPI Tracker
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           Kalkulasi evaluasi kinerja tertimbang: KPI Kerja (60%), Kompetensi (30%), dan Ulasan Rekan 360° (10%).
