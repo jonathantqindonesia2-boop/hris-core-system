@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import {
   initialCompetencies,
   initialDepartments,
+  initialElearningAttempts,
+  initialElearningCertificates,
+  initialElearningCourses,
   initialEmployees,
   initialJobdesks,
   initialPositions,
@@ -9,6 +12,9 @@ import {
 } from './store';
 import {
   Department,
+  ElearningAttempt,
+  ElearningCertificate,
+  ElearningCourse,
   Employee,
   EmployeeCompetency,
   JobdeskTask,
@@ -53,6 +59,9 @@ export const STORAGE_KEYS = {
   AVAILABLE_HOURS: 'nexa_hris_available_hours_v1',
   COMPETENCIES: 'nexa_hris_competencies_v1',
   TRAININGS: 'nexa_hris_trainings_v1',
+  ELEARNING_COURSES: 'nexa_hris_elearning_courses_v1',
+  ELEARNING_ATTEMPTS: 'nexa_hris_elearning_attempts_v1',
+  ELEARNING_CERTIFICATES: 'nexa_hris_elearning_certificates_v1',
 };
 
 export function useHrisOrgData() {
@@ -84,6 +93,18 @@ export function useHrisOrgData() {
     STORAGE_KEYS.TRAININGS,
     initialTrainings
   );
+  const [elearningCourses, setElearningCourses] = usePersistedState<ElearningCourse[]>(
+    STORAGE_KEYS.ELEARNING_COURSES,
+    initialElearningCourses
+  );
+  const [elearningAttempts, setElearningAttempts] = usePersistedState<ElearningAttempt[]>(
+    STORAGE_KEYS.ELEARNING_ATTEMPTS,
+    initialElearningAttempts
+  );
+  const [elearningCertificates, setElearningCertificates] = usePersistedState<ElearningCertificate[]>(
+    STORAGE_KEYS.ELEARNING_CERTIFICATES,
+    initialElearningCertificates
+  );
 
   return {
     employees,
@@ -100,5 +121,11 @@ export function useHrisOrgData() {
     setCompetencies,
     trainings,
     setTrainings,
+    elearningCourses,
+    setElearningCourses,
+    elearningAttempts,
+    setElearningAttempts,
+    elearningCertificates,
+    setElearningCertificates,
   };
 }

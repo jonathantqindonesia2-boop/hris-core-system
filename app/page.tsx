@@ -100,6 +100,12 @@ export default function DashboardPage() {
       href: '/training',
       badge: 'CloveERP Sync',
     },
+    {
+      title: 'Modul 09: E-Learning Center',
+      desc: 'Upload materi PDF/Word/Video, ujian online tergenerate, dan penerbitan sertifikat.',
+      href: '/elearning',
+      badge: 'LMS & Sertifikat',
+    },
   ];
 
   return (

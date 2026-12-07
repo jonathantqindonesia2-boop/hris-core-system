@@ -15,6 +15,7 @@ import {
   Network,
   Gauge,
   GraduationCap,
+  PlayCircle,
 } from 'lucide-react';
 
 export default function Sidebar() {
@@ -30,6 +31,7 @@ export default function Sidebar() {
     { label: 'Modul 06: Org & Jabatan', href: '/organization', icon: Network },
     { label: 'Modul 07: Man Power Ratio', href: '/manpower', icon: Gauge },
     { label: 'Modul 08: Training & Skill', href: '/training', icon: GraduationCap },
+    { label: 'Modul 09: E-Learning Center', href: '/elearning', icon: PlayCircle },
   ];
 
   return (

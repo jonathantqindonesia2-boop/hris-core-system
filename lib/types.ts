@@ -131,3 +131,65 @@ export interface TrainingProgram {
   participantIds: string[];
   effectivenessScore: number;
 }
+
+export type ElearningMaterialType = 'PDF' | 'WORD' | 'VIDEO';
+
+export interface ElearningMaterial {
+  id: string;
+  title: string;
+  type: ElearningMaterialType;
+  fileName: string;
+  fileUrl: string;
+  fileSize?: number;
+  uploadedAt: string;
+}
+
+export interface ElearningQuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+}
+
+export interface ElearningCourse {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  targetSkillName: string;
+  targetDepartment: string;
+  instructor: string;
+  passingScore: number;
+  linkedTrainingId?: string;
+  materials: ElearningMaterial[];
+  quizQuestions: ElearningQuizQuestion[];
+}
+
+export interface ElearningCertificate {
+  id: string;
+  certificateNumber: string;
+  courseId: string;
+  courseTitle: string;
+  employeeId: string;
+  employeeName: string;
+  position: string;
+  targetSkillName: string;
+  score: number;
+  issuedDate: string;
+}
+
+export interface ElearningAttempt {
+  id: string;
+  courseId: string;
+  courseTitle: string;
+  employeeId: string;
+  employeeName: string;
+  targetSkillName: string;
+  score: number;
+  correctCount: number;
+  totalQuestions: number;
+  passed: boolean;
+  completedAt: string;
+  certificateId?: string;
+  certificateNumber?: string;
+}

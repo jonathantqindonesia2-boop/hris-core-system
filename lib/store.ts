@@ -8,6 +8,9 @@ import {
   JobdeskTask,
   EmployeeCompetency,
   TrainingProgram,
+  ElearningCourse,
+  ElearningAttempt,
+  ElearningCertificate,
 } from './types';
 
 export const initialDepartments: Department[] = [
@@ -402,5 +405,154 @@ export const initialTrainings: TrainingProgram[] = [
     status: 'Completed',
     participantIds: ['emp-104'],
     effectivenessScore: 95,
+  },
+];
+
+export const initialElearningCourses: ElearningCourse[] = [
+  {
+    id: 'EL-001',
+    code: 'EL-QC-9001',
+    title: 'Pengendalian Debu Siklon & Troubleshooting Mesin Rotary',
+    description:
+      'Modul pembelajaran interaktif untuk operator dan teknisi QC dalam menjaga kadar debu siklon <= 6.5% dan kestabilan pisau rotary.',
+    targetSkillName: 'Troubleshooting Kebocoran Siklon',
+    targetDepartment: 'Operations & Supply Chain',
+    instructor: 'Yusuf Alamsyah, A.Md.',
+    passingScore: 75,
+    linkedTrainingId: 'TRN-2026-01',
+    materials: [
+      {
+        id: 'mat-1',
+        title: 'SOP Pengendalian Debu Siklon & Kalibrasi Seal',
+        type: 'PDF',
+        fileName: 'SOP_Pengendalian_Debu_Siklon.pdf',
+        fileUrl: '',
+        uploadedAt: '2026-12-01',
+      },
+      {
+        id: 'mat-2',
+        title: 'Checklist Inspeksi Harian Mesin Rotary (Word)',
+        type: 'WORD',
+        fileName: 'Checklist_Inspeksi_Rotary.docx',
+        fileUrl: '',
+        uploadedAt: '2026-12-01',
+      },
+    ],
+    quizQuestions: [
+      {
+        id: 'q-101',
+        question: 'Berapa batas maksimum kadar debu siklon sesuai standar mutu prima pabrik cengkeh?',
+        options: ['<= 6.5%', '<= 10.0%', '<= 12.5%', '<= 15.0%'],
+        correctIndex: 0,
+      },
+      {
+        id: 'q-102',
+        question: 'Apa penyebab utama peningkatan fraksi debu secara tiba-tiba pada mesin rotary?',
+        options: [
+          'Kadar air bahan baku terlalu tinggi (>18%)',
+          'Kebocoran seal siklon atau mata pisau sudah tumpul',
+          'Warna cengkeh terlalu gelap',
+          'Kapasitas gudang bahan baku penuh',
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: 'q-103',
+        question: 'Tindakan korektif pertama saat ditemukan kebocoran pada saluran hisap siklon adalah...',
+        options: [
+          'Menaikkan kecepatan conveyor pakan',
+          'Menghentikan aliran sementara, melakukan LOTO, dan memeriksa gasket/seal',
+          'Mengurangi jam kerja operator',
+          'Mengganti kemasan karung menjadi plastik',
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: 'q-104',
+        question: 'Sudut pengasahan presisi pisau rotary standar pabrik ditetapkan sebesar...',
+        options: ['10 derajat', '24 derajat', '45 derajat', '60 derajat'],
+        correctIndex: 1,
+      },
+    ],
+  },
+  {
+    id: 'EL-002',
+    code: 'EL-ISO-6M',
+    title: 'Implementasi ISO 9001:2026 & Investigasi CAPA 6M',
+    description:
+      'Pembekalan audit internal, analisis akar masalah 6M & 5-Why, serta pencatatan QC Batch digital pada CloveERP.',
+    targetSkillName: 'Pencatatan Log QC Batch Digital & CAPA 6M',
+    targetDepartment: 'Human Capital & Organization',
+    instructor: 'Ratna Kusuma, S.Si.',
+    passingScore: 75,
+    linkedTrainingId: 'TRN-2026-02',
+    materials: [
+      {
+        id: 'mat-3',
+        title: 'Panduan Audit Internal ISO 9001:2026 & Metode 6M',
+        type: 'PDF',
+        fileName: 'Panduan_ISO9001_CAPA_6M.pdf',
+        fileUrl: '',
+        uploadedAt: '2026-12-02',
+      },
+    ],
+    quizQuestions: [
+      {
+        id: 'q-201',
+        question: 'Manakah yang BUKAN termasuk kategori akar masalah dalam metode 6M?',
+        options: ['Machine (Mesin)', 'Method (Metode)', 'Marketing (Pemasaran)', 'Measurement (Pengukuran)'],
+        correctIndex: 2,
+      },
+      {
+        id: 'q-202',
+        question: 'Klausul ISO 9001:2026 yang mengatur tentang Ketidaksesuaian dan Tindakan Korektif (CAPA) adalah...',
+        options: ['Klausul 4.1', 'Klausul 7.5', 'Klausul 9.2', 'Klausul 10.2'],
+        correctIndex: 3,
+      },
+      {
+        id: 'q-203',
+        question: 'Tujuan utama metode 5-Why dalam tiket CAPA adalah...',
+        options: [
+          'Mencari siapa yang bersalah untuk diberikan sanksi',
+          'Menelusuri penyebab fundamental sistemik agar masalah tidak terulang',
+          'Menunda proses pengiriman barang ke klien',
+          'Menghitung total biaya lembur karyawan',
+        ],
+        correctIndex: 1,
+      },
+    ],
+  },
+];
+
+export const initialElearningCertificates: ElearningCertificate[] = [
+  {
+    id: 'cert-1',
+    certificateNumber: 'CERT-NEXA-2026-0001',
+    courseId: 'EL-002',
+    courseTitle: 'Sinkronisasi HPP Tenaga Kerja & Integrasi Keuangan CloveERP',
+    employeeId: 'emp-104',
+    employeeName: 'Dewi Lestari',
+    position: 'Senior Payroll & Tax Officer',
+    targetSkillName: 'Rekonsiliasi HPP Tenaga Kerja CloveERP',
+    score: 95,
+    issuedDate: '2026-11-18',
+  },
+];
+
+export const initialElearningAttempts: ElearningAttempt[] = [
+  {
+    id: 'att-el-1',
+    courseId: 'EL-002',
+    courseTitle: 'Sinkronisasi HPP Tenaga Kerja & Integrasi Keuangan CloveERP',
+    employeeId: 'emp-104',
+    employeeName: 'Dewi Lestari',
+    targetSkillName: 'Rekonsiliasi HPP Tenaga Kerja CloveERP',
+    score: 95,
+    correctCount: 19,
+    totalQuestions: 20,
+    passed: true,
+    completedAt: '2026-11-18 15:30',
+    certificateId: 'cert-1',
+    certificateNumber: 'CERT-NEXA-2026-0001',
   },
 ];
